@@ -3,7 +3,7 @@
 
 **Version:** 1.0
 **Prepared:** November 4, 2026
-**Owner:** Vedsai Vangapandu (GitHub `ved-cmpt`)
+**Owner:** `ved-cmpt` on GitHub
 **Project status:** Planned / not yet implemented
 **Audience:** the coding agent, the project owner, technical reviewers and prospective employers
 **Primary purpose:** one source of truth from problem definition through working code, testing, GitHub publication and a live demo.

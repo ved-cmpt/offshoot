@@ -2,7 +2,7 @@
 
 **Offshoot** is a portfolio-grade, AI-assisted legacy modernization workbench. It takes a COBOL application, inventories it with deterministic static analysis, extracts business rules with an AI agent (each linked to source lines and reviewed by a person), plans the migration, generates C# one module at a time, and proves behavioural equivalence by running the real legacy program and the new code on the same inputs. People approve each step. The model proposes; deterministic tooling verifies; people approve.
 
-**Owner:** Vedsai Vangapandu (GitHub `ved-cmpt`).
+**Owner:** `ved-cmpt` on GitHub.
 **Budget:** $0 (open-source tools and free tiers).
 **Specification:** `docs/IMPLEMENTATION_BLUEPRINT.md`. Nothing is complete until code and tests say so; see `docs/IMPLEMENTATION_STATUS.md`.
 
