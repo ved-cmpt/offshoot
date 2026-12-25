@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Seed decisions ADR-001 to ADR-008 come from Blueprint Section 4.2. Later ADRs record decisions and deviations made during implementation.
+"Blueprint" in this log and in code comments means the original project specification, which is not part of this repository. Seed decisions ADR-001 to ADR-008 come from its Section 4.2. Later ADRs record decisions and deviations made during implementation.
 
 ## ADR-001 Deterministic first, AI second
 
