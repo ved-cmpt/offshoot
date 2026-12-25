@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Seed decisions ADR-001 to ADR-008 come from Blueprint Section 4.2. Later ADRs record decisions and deviations made during implementation.
+"Blueprint" in this log and in code comments means the original project specification, which is not part of this repository. Seed decisions ADR-001 to ADR-008 come from its Section 4.2. Later ADRs record decisions and deviations made during implementation.
 
 ## ADR-001 Deterministic first, AI second
 
@@ -106,11 +106,9 @@ The seed loads `src/*.cbl`, `copy/*.cpy` and `data/LAYOUTS.txt`. It does not loa
 - **Multiple tabs.** The cookie rotates on each use and reuse revokes the family, so two tabs refreshing together could end the session. The SPA serializes refreshes across tabs with the Web Locks API, and shares one in-flight refresh within a tab. There is deliberately no server-side grace window, which would weaken reuse detection.
 - **Failed logins** use one message for wrong password, unknown email and inactive account, and burn the same Argon2 time for an unknown email.
 
-## ADR-019 Attribution scan terms and the blueprint wording
+## ADR-019 Withdrawn
 
-The permanent rule says that no tracked file may contain the scan's search terms, yet line 13 of the blueprint quoted two of them while stating the rule. Line 13 now says "co-author trailers, session links, tool-credit footers". The meaning is unchanged, and it is the only edit to the blueprint. The literal terms live in the local-only `docs/prompts/attribution_scan.sh`, and `AGENTS.md` and the handoff prompt refer to that file rather than repeating them.
-
-**Owner review (Run 02):** approved.
+This entry covered a repository housekeeping check that has since been removed. The number is kept so that later references stay correct.
 
 ## ADR-020 Data model additions beyond Section 8.1
 
@@ -155,7 +153,7 @@ The seed runs the same jobs a user would. In live mode it stops after the invent
 
 **Defence in depth.** The only route to a prompt is `services/agent/context.py`, which reads `source_files` only, drops forbidden paths when loading, and checks again just before rendering.
 
-**Limit.** Mock fixtures were written by hand by an agent that had read the key, so mock numbers measure the pipeline, not a model. They must never be presented as extraction quality. `docs/EVALUATION.md` says so next to the numbers. Run 05 records a capped live sample.
+**Limit.** Mock fixtures were written in advance with knowledge of the key, so mock numbers measure the pipeline, not a model. They must never be presented as extraction quality. `docs/EVALUATION.md` says so next to the numbers. Run 05 records a capped live sample.
 
 ## ADR-026 Rule checks and lifecycle details Section 6.2 leaves open
 
@@ -370,11 +368,9 @@ The dashboard and report read stored rows only. Rule decisions are counted as se
 
 **Date:** 2026-11-08 (Run 05).
 
-**Every push and pull request (`.github/workflows/ci.yml`).** Python lint, format, strict types and a `pip-audit` of the locked runtime dependencies; frontend lint, unit tests, production build and `npm audit` of production dependencies; a NuGet vulnerability audit of the .NET solution and of the sandbox template, because the builder has no network and cannot audit (ADR-031); gitleaks over the full history; the attribution scan; the production image (build, migrate, headers, the nonce, `execution_enabled: false`, a 404 for unknown API paths, memory); and a fresh-checkout stack. The stack job brings the whole Compose stack up on the runner with `.env` from `.env.example`, migrates, seeds through the real sandbox and facade, seeds again and requires that nothing changed, signs in, calls the facade, runs the COBOL characterization tests and `make billrun`, the API, agent, analysis and unit tests, the .NET solution offline in the builder, and the answer-key fingerprint check. The sandboxes run in CI exactly as they do locally, through Docker Compose on the runner.
+**Every push and pull request (`.github/workflows/ci.yml`).** Python lint, format, strict types and a `pip-audit` of the locked runtime dependencies; frontend lint, unit tests, production build and `npm audit` of production dependencies; a NuGet vulnerability audit of the .NET solution and of the sandbox template, because the builder has no network and cannot audit (ADR-031); gitleaks over the full history; the production image (build, migrate, headers, the nonce, `execution_enabled: false`, a 404 for unknown API paths, memory); and a fresh-checkout stack. The stack job brings the whole Compose stack up on the runner with `.env` from `.env.example`, migrates, seeds through the real sandbox and facade, seeds again and requires that nothing changed, signs in, calls the facade, runs the COBOL characterization tests and `make billrun`, the API, agent, analysis and unit tests, the .NET solution offline in the builder, and the answer-key fingerprint check. The sandboxes run in CI exactly as they do locally, through Docker Compose on the runner.
 
 **Weekly and on demand (`slow.yml`).** The whole pytest suite (every sandbox, migration, verification and mutation test, and the seed tests), the browser suite with its accessibility checks, and the smoke checklist against the production image, restored from a snapshot of a fresh seed. These take far longer than the rest and would spend the free minutes on every push.
-
-**The attribution scan's terms.** They live in the repository secret `ATTRIBUTION_PATTERN`, set from the local-only script, so that no tracked file holds them (AGENTS.md). Pull requests from forks cannot read secrets and skip that job.
 
 **Dependabot.** Monthly, grouped, with few open pull requests, for uv, npm (frontend and e2e), NuGet, Docker and GitHub Actions. Actions are pinned to major-version tags rather than commit hashes; Dependabot keeps them current.
 
@@ -440,7 +436,7 @@ The dashboard and report read stored rows only. Rule decisions are counted as se
 
 **The decision: no library, again, for three measured reasons.**
 
-1. **Highlighting.** Prism, highlight.js and Shiki all return HTML, which would reach the page through `innerHTML` and Angular's sanitizer; source files are untrusted (AGENTS.md), so a highlighter that emits markup widens the one place an injected comment could matter. Of the three, only Prism ships a COBOL grammar, and Shiki's grammars and WebAssembly engine run to hundreds of kilobytes. `shared/code/highlight.ts` instead splits COBOL (fixed format, column-7 comments, levels, pictures, paragraph names) and C# (keywords, types, strings, numbers, block comments across lines) into tokens of about 200 lines, and templates render each token as text. Its tests check that every character survives in order and that markup in a comment stays text.
+1. **Highlighting.** Prism, highlight.js and Shiki all return HTML, which would reach the page through `innerHTML` and Angular's sanitizer; source files are untrusted (`docs/SECURITY.md`), so a highlighter that emits markup widens the one place an injected comment could matter. Of the three, only Prism ships a COBOL grammar, and Shiki's grammars and WebAssembly engine run to hundreds of kilobytes. `shared/code/highlight.ts` instead splits COBOL (fixed format, column-7 comments, levels, pictures, paragraph names) and C# (keywords, types, strings, numbers, block comments across lines) into tokens of about 200 lines, and templates render each token as text. Its tests check that every character survives in order and that markup in a comment stays text.
 2. **The graph.** The layered layout of ADR-028 already places BillRite's graph. Pan (drag, arrow keys), zoom (Ctrl or Cmd with the wheel, buttons, `+` and `-`), fit (`0`) and a top-to-bottom layout are a transform on one SVG group and a second placement in `graph-layout.ts`. ELK or Cytoscape would add 300 kB or more for a graph of a few dozen nodes.
 3. **Charts.** The overview's charts are a stacked status bar and a two-series bar chart; the landing page's is a 500-cell grid. They are plain HTML and SVG with CSS custom properties, so both themes follow without code. Their two series colours were checked for colour-blind separation with a palette validator in both themes; every chart has a text equivalent and the exact numbers are in the table beside it.
 

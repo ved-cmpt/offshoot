@@ -15,9 +15,9 @@
 - [x] Performance: origin gzip for static text, no layout shift; Lighthouse on the production image recorded (ADR-055)
 - [x] Tests: unit tests for the new pieces, landing and shell journeys, smoke for the landing page; screenshots recaptured
 - [x] Self-review of every page in both themes and at phone width, and a polish pass
-- [x] Push, green CI (run 43151208952), Render redeploy, live smoke 16 of 16, live Lighthouse, README screenshots from the live demo, `RUN_07.md`, CHANGELOG 1.1.0, tag and release v1.1.0
+- [x] Push, green CI (run 43151208952), Render redeploy, live smoke 16 of 16, live Lighthouse, README screenshots from the live demo, CHANGELOG 1.1.0, tag and release v1.1.0
 
-**Current state:** seven runs are complete and v1.1.0 is released. The website and the demo are live at https://offshoot-go2y.onrender.com (the app under `/app`). Evidence is in [`RUN_REPORTS/RUN_07.md`](RUN_REPORTS/RUN_07.md).
+**Current state:** seven runs are complete and v1.1.0 is released. The website and the demo are live at https://offshoot-go2y.onrender.com (the app under `/app`).
 
 ## Combined Run 05 + Run 06 checklist
 
@@ -34,7 +34,7 @@ Updated at every checkpoint. `[x]` means done and verified by a command that exi
 - [x] Demo safeguards: banner, daily snapshot reset, job cap; `docs/SECURITY.md`
 - [x] Neon: least-privilege login role, `alembic upgrade head`, seed, snapshot, read-only verification
 - [x] `render.yaml`, `docs/DEPLOYMENT.md` (owner steps and every variable), `docs/RUNBOOK.md`, `docs/API.md`
-- [x] CI on GitHub Actions green; `RUN_05.md`; scans; push
+- [x] CI on GitHub Actions green; scans; push
 - [x] Owner changes: Dependabot at most one grouped monthly pull request per ecosystem; the open ones closed
 - [x] Owner changes: username sign-in, demo accounts `viewer`/`engineer`/`architect`/`admin` with `demo1234`, user management locked in demo mode (ADR-050); Part A verification re-run; Neon re-seeded
 
@@ -47,13 +47,13 @@ Updated at every checkpoint. `[x]` means done and verified by a command that exi
 - [x] Rate limits fixed on the live service: the client address comes from `CF-Connecting-IP` (measured)
 - [x] Portfolio README with the live link, diagram, screenshots, the rounding story and the evaluation summary; About box set
 - [x] CHANGELOG, tag and GitHub Release v1.0.0
-- [x] `RUN_06.md`, scans, push
+- [x] Scans, push
 
-**Current state:** all six runs are complete and v1.0.0 is released. The public demo is live at https://offshoot-go2y.onrender.com, verified with the smoke checklist (14 of 14). Evidence is in [`RUN_REPORTS/RUN_06.md`](RUN_REPORTS/RUN_06.md) and [`RUN_REPORTS/RUN_05.md`](RUN_REPORTS/RUN_05.md).
+**Current state:** all six runs are complete and v1.0.0 is released. The public demo is live at https://offshoot-go2y.onrender.com, verified with the smoke checklist (14 of 14).
 
 **Rename (2026-11-08):** the project is now Offshoot (ADR-045), with behaviour unchanged. Display names and every identifier were renamed, as in the earlier rename (ADR-029): Compose project, network and volumes; database, owner role and app role (`APP_DB_ROLE`, default `offshoot_app`); Python and Angular packages; JWT issuer and audience; the CSRF header `X-Offshoot-CSRF` and the facade's `X-Offshoot-Route`; the .NET solution `modern/Offshoot.Modern.sln`, the `Offshoot.Facade` and `Offshoot.Placeholder` projects and the sandbox template (`Offshoot.Sandbox.slnx`, namespace `Offshoot.Generated`); the demo emails (`@demo.offshoot.dev`); and the folder `C:\Users\User\Desktop\offshoot`. Verified from a clean slate on 2026-11-08: all 6 services healthy, migrations to `0004`, seed twice (second run changed nothing), pytest 734 passed, ruff and mypy clean, frontend lint, 159 tests and build, .NET 26 tests, `make billrun`, the fingerprint check, the Playwright and axe suite 18 passed (screenshots recaptured), API login for all 4 roles with the new emails (issuer `offshoot`, audience `offshoot-api`), and a real-browser check that the sign-in page, banner and page titles show Offshoot. A local volume from before the rename needs `docker compose down -v` once.
 
-Code and tests are the ground truth. Evidence is in [`RUN_REPORTS/RUN_02.md`](RUN_REPORTS/RUN_02.md) and [`RUN_REPORTS/RUN_01.md`](RUN_REPORTS/RUN_01.md).
+Code and tests are the ground truth.
 
 ## Works today
 

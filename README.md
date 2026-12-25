@@ -155,13 +155,11 @@ CI runs on every push: lint and strict types, dependency audits for Python, npm 
 
 ## Documents
 
-- [`docs/IMPLEMENTATION_BLUEPRINT.md`](docs/IMPLEMENTATION_BLUEPRINT.md): the specification
 - [`docs/ARCHITECTURE_DECISIONS.md`](docs/ARCHITECTURE_DECISIONS.md): 55 decisions and deviations
 - [`docs/BRAND.md`](docs/BRAND.md): the logo, colours, type and the rules the interface follows
 - [`docs/EVALUATION.md`](docs/EVALUATION.md), [`docs/SECURITY.md`](docs/SECURITY.md), [`docs/API.md`](docs/API.md)
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md), [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
-- [`docs/RUN_REPORTS/`](docs/RUN_REPORTS/): what each of the seven implementation runs did and proved
-- [`AGENTS.md`](AGENTS.md): rules for coding agents working on this repository
+- [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md): what is done, and how it was checked
 
 The project was developed under the working names LegacyLens and ParityForge before it became Offshoot.
 

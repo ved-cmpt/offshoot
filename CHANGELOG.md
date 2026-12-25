@@ -41,7 +41,7 @@ The first release: the full workflow locally, and a live public demo at https://
 - Production image (root `Dockerfile`): the API, the built Angular app on the same origin and the job worker in one 512 MB container that never compiles or runs code (`EXECUTION_ENABLED=false`, 403 `EXECUTION_DISABLED`). `compose.prod.yaml` runs it locally with its own Postgres.
 - Security hardening: a per-request nonce Content-Security-Policy with no `unsafe-inline`, HSTS and Secure cookies in production, a proxy-aware client address for rate limits, a per-address limit on mutating requests, a request body cap, and a CSRF origin check that works behind a TLS proxy.
 - Demo safeguards: a stored demo snapshot restored every 24 hours by the service itself, a daily job cap, and a banner that says no code runs on the public demo.
-- CI on GitHub Actions: lint, types, tests, builds, dependency audits for Python, npm and NuGet, a fresh-checkout Compose stack with the real sandbox, the COBOL characterization tests and the .NET solution, the production image, gitleaks and the attribution scan; the slow suites weekly. Dependabot monthly.
+- CI on GitHub Actions: lint, types, tests, builds, dependency audits for Python, npm and NuGet, a fresh-checkout Compose stack with the real sandbox, the COBOL characterization tests and the .NET solution, the production image, and gitleaks; the slow suites weekly. Dependabot monthly.
 - Simpler demo sign-in: usernames `viewer`, `engineer`, `architect` and `admin` with the password `demo1234` (an email still works). Admins get a user management API; in demo mode it refuses anything that could lock others out. The per-role demo password settings are gone (ADR-050).
 - Dependabot opens at most one grouped pull request per ecosystem a month, without major upgrades.
 - Deployment files: `render.yaml`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/SECURITY.md`, `docs/API.md`. The Neon database is migrated and seeded from the owner's machine with a least-privilege app role.
@@ -86,7 +86,7 @@ The first release: the full workflow locally, and a live public demo at https://
 
 ### Run 01 (2026-11-04)
 
-- Repository, handoff documents and seed architecture decisions.
+- Repository, project documents and seed architecture decisions.
 - Docker Compose stack: PostgreSQL 17, FastAPI orchestrator, Angular frontend, GnuCOBOL runner, .NET builder.
 - BillRite: original synthetic COBOL batch application, seeded data generator, per-record `BRCALL` entry point, ground-truth rules and characterization tests.
 - Full data model migration with an append-only audit log enforced by triggers and grants.

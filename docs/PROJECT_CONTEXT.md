@@ -4,7 +4,7 @@
 
 **Owner:** `ved-cmpt` on GitHub.
 **Budget:** $0 (open-source tools and free tiers).
-**Specification:** `docs/IMPLEMENTATION_BLUEPRINT.md`. Nothing is complete until code and tests say so; see `docs/IMPLEMENTATION_STATUS.md`.
+**Specification:** the original blueprint, which is not part of this repository. Nothing is complete until code and tests say so; see `docs/IMPLEMENTATION_STATUS.md`.
 
 ## Stack
 
@@ -25,7 +25,7 @@
 
 ```text
 compose.yaml            Local stack
-docs/                   Blueprint, status, ADRs, run reports, BillRite answer key
+docs/                   Status, ADRs, evaluation, BillRite answer key
 legacy/billrite/        COBOL sources, copybooks, data, harness entry point, Makefile
 runners/                cobol-runner and dotnet-builder images; nonet sandbox wrapper
 orchestrator/           FastAPI app, Alembic migrations, tests

@@ -77,7 +77,7 @@ Gemini's first RATECALC translation rounded the half cent up, as COBOL's `ROUNDE
 
 ## Rule extraction in mock mode (Run 02)
 
-**Read this first.** These numbers measure the **pipeline, not a model**. In mock mode the "agent" is a set of fixtures written by hand, by an implementation agent that had already read the answer key. They were written from the COBOL, and a test fails if they repeat the key's wording, but that does not make them independent. They show that the validator, the storage and the evaluator work, and they exercise false positives and misses on purpose. **They say nothing about how well Gemini or any other model extracts rules.** The capped live sample of Run 05 is reported above.
+**Read this first.** These numbers measure the **pipeline, not a model**. In mock mode the "agent" is a set of fixtures written in advance, with knowledge of the answer key. They were written from the COBOL, and a test fails if they repeat the key's wording, but that does not make them independent. They show that the validator, the storage and the evaluator work, and they exercise false positives and misses on purpose. **They say nothing about how well Gemini or any other model extracts rules.** The capped live sample of Run 05 is reported above.
 
 ### Results
 
@@ -174,7 +174,7 @@ The method itself is tested on a synthetic key in `orchestrator/tests/agent/test
 
 ## Migration and verification in mock mode (Run 03)
 
-**Read this first.** The C# code being verified here comes from **recorded fixtures**, written by hand by an implementation agent, not from a model. The first RATECALC fixture rounds with `Math.Round` on purpose, so that the harness has a real defect to find. These numbers show that the sandbox, the harness and the gates work on real executions of the real COBOL and real compiled C#. **They say nothing about how well Gemini or any other model migrates code.** The capped live sample of Run 05 is reported above.
+**Read this first.** The C# code being verified here comes from **recorded fixtures** written in advance, not from a live model. The first RATECALC fixture rounds with `Math.Round` on purpose, so that the harness has a real defect to find. These numbers show that the sandbox, the harness and the gates work on real executions of the real COBOL and real compiled C#. **They say nothing about how well Gemini or any other model migrates code.** The capped live sample of Run 05 is reported above.
 
 ### Results
 

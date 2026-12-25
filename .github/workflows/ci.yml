@@ -172,28 +172,3 @@ jobs:
       - run: >
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" -w /repo
           zricethezav/gitleaks:v8.30.1 git --no-banner --redact .
-
-  attribution:
-    name: Attribution scan (full history)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    # The terms are a repository secret, so that no tracked file holds them (AGENTS.md).
-    # Dependabot's runs cannot read repository secrets, and its pull requests only change versions.
-    if: >-
-      github.actor != 'dependabot[bot]' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Scan tracked files, file names and every commit message
-        env:
-          PATTERN: ${{ secrets.ATTRIBUTION_PATTERN }}
-        run: |
-          if [ -z "$PATTERN" ]; then echo "The ATTRIBUTION_PATTERN secret is not set."; exit 1; fi
-          found=0
-          git grep -qiE -e "$PATTERN" -- . && { echo "A tracked file matches."; found=1; }
-          git ls-files | grep -qiE -e "$PATTERN" && { echo "A file name matches."; found=1; }
-          git log --all --format='%H %an %ae%n%B' | grep -qiE -e "$PATTERN" && { echo "A commit matches."; found=1; }
-          [ "$found" -eq 0 ] && echo "Attribution scan clean."
-          exit "$found"

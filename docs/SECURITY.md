@@ -72,7 +72,7 @@ Live Gemini held against the injection comment in the Run 05 sample; the defence
 - All data is synthetic. No secret appears in prompts, logs, fixtures or tracked files; `.env` and `.env.*` are git-ignored, and `.env.example` holds placeholders only.
 - The API connects as the least-privilege role `offshoot_app`: no DDL, no role or database creation, `SELECT` and `INSERT` only on the audit log. Migrations run as the owner through a separate URL that the deployed service does not have (ADR-014, ADR-047).
 - The audit log is append-only by grants and by triggers that reject `UPDATE`, `DELETE` and `TRUNCATE`. On Neon the owner role is not a superuser, so it cannot disable those triggers either; locally the owner is the container's superuser, which could (ADR-014).
-- gitleaks runs over the full history on every push, and the attribution scan too (ADR-049).
+- gitleaks runs over the full history on every push (ADR-049).
 
 ## Dependencies
 
