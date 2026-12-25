@@ -15,7 +15,7 @@
 - [x] Performance: origin gzip for static text, no layout shift; Lighthouse on the production image recorded (ADR-055)
 - [x] Tests: unit tests for the new pieces, landing and shell journeys, smoke for the landing page; screenshots recaptured
 - [x] Self-review of every page in both themes and at phone width, and a polish pass
-- [x] Push, green CI (run 43151208952), Render redeploy, live smoke 16 of 16, live Lighthouse, README screenshots from the live demo, run notes, CHANGELOG 1.1.0, tag and release v1.1.0
+- [x] Push, green CI (run 43151208952), Render redeploy, live smoke 16 of 16, live Lighthouse, README screenshots from the live demo, CHANGELOG 1.1.0, tag and release v1.1.0
 
 **Current state:** seven runs are complete and v1.1.0 is released. The website and the demo are live at https://offshoot-go2y.onrender.com (the app under `/app`).
 
@@ -34,7 +34,7 @@ Updated at every checkpoint. `[x]` means done and verified by a command that exi
 - [x] Demo safeguards: banner, daily snapshot reset, job cap; `docs/SECURITY.md`
 - [x] Neon: least-privilege login role, `alembic upgrade head`, seed, snapshot, read-only verification
 - [x] `render.yaml`, `docs/DEPLOYMENT.md` (owner steps and every variable), `docs/RUNBOOK.md`, `docs/API.md`
-- [x] CI on GitHub Actions green; run notes; scans; push
+- [x] CI on GitHub Actions green; scans; push
 - [x] Owner changes: Dependabot at most one grouped monthly pull request per ecosystem; the open ones closed
 - [x] Owner changes: username sign-in, demo accounts `viewer`/`engineer`/`architect`/`admin` with `demo1234`, user management locked in demo mode (ADR-050); Part A verification re-run; Neon re-seeded
 
@@ -47,7 +47,7 @@ Updated at every checkpoint. `[x]` means done and verified by a command that exi
 - [x] Rate limits fixed on the live service: the client address comes from `CF-Connecting-IP` (measured)
 - [x] Portfolio README with the live link, diagram, screenshots, the rounding story and the evaluation summary; About box set
 - [x] CHANGELOG, tag and GitHub Release v1.0.0
-- [x] run notes, scans, push
+- [x] Scans, push
 
 **Current state:** all six runs are complete and v1.0.0 is released. The public demo is live at https://offshoot-go2y.onrender.com, verified with the smoke checklist (14 of 14).
 

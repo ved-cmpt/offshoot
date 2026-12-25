@@ -159,6 +159,7 @@ CI runs on every push: lint and strict types, dependency audits for Python, npm 
 - [`docs/BRAND.md`](docs/BRAND.md): the logo, colours, type and the rules the interface follows
 - [`docs/EVALUATION.md`](docs/EVALUATION.md), [`docs/SECURITY.md`](docs/SECURITY.md), [`docs/API.md`](docs/API.md)
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md), [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
+- [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md): what is done, and how it was checked
 
 The project was developed under the working names LegacyLens and ParityForge before it became Offshoot.
 

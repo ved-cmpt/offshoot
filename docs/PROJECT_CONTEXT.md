@@ -25,7 +25,7 @@
 
 ```text
 compose.yaml            Local stack
-docs/                   Blueprint, status, ADRs, run reports, BillRite answer key
+docs/                   Status, ADRs, evaluation, BillRite answer key
 legacy/billrite/        COBOL sources, copybooks, data, harness entry point, Makefile
 runners/                cobol-runner and dotnet-builder images; nonet sandbox wrapper
 orchestrator/           FastAPI app, Alembic migrations, tests
